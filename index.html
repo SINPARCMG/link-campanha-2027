@@ -14,10 +14,14 @@
 :root{--bg:#240a30;--linha:#5b2d78;--texto:#f8f0ff;--suave:#cbb6dc;--latao:#f3cf5e}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(to bottom,rgba(36,10,48,0) 55%,var(--bg)),url(assets/fundo-roxo.webp) center top/cover no-repeat,var(--bg);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
-.topo{position:relative;isolation:isolate;width:100%;max-width:520px;margin:0 auto;padding:calc(12px + 5.6 * min(100vw,520px) / 100) 20px 8px}
+.topo{position:relative;isolation:isolate;width:100%;max-width:520px;margin:0 auto;--pt:calc(34px + 5.6 * min(100vw,520px) / 100);padding:var(--pt) 12px 8px}
 .topo::before{content:'';position:absolute;left:0;right:0;top:0;aspect-ratio:1800/423;background:url(assets/cortina.webp) center top/100% auto no-repeat;z-index:-1;pointer-events:none}
 main{width:100%;max-width:460px;margin:0 auto;padding:0 20px 24px;flex:1}
-.logo{display:block;width:min(78%,330px);height:auto;margin:6px auto 0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.pend{position:relative;width:min(94%,440px);margin:0 auto}
+.pend::before,.pend::after{content:'';position:absolute;top:calc(-1 * var(--pt));width:5.5%;height:calc(var(--pt) + 46.5% + 2.5px);border:0 solid #f3cf5e;border-bottom-width:5px;z-index:2;filter:drop-shadow(0 0 0 #000) drop-shadow(0 0 5px rgba(243,207,94,.75))}
+.pend::before{left:-2px;border-left-width:5px;border-bottom-left-radius:6px}
+.pend::after{right:-2px;border-right-width:5px;border-bottom-right-radius:6px;height:calc(var(--pt) + 45.2% + 2.5px)}
+.logo{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .frase{display:block;width:min(80%,340px);height:auto;margin:14px auto 0}
 .datas{margin:12px 0 0;font:800 1.55rem/1.15 'Avenir Next Condensed','Arial Narrow','Helvetica Neue',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .datas b{color:var(--latao)}
@@ -36,7 +40,7 @@ footer{width:100%;max-width:520px;margin:0 auto;padding:0}
 </head>
 <body>
 <header class="topo">
-  <img class="logo" src="assets/logo-campanha.webp" width="900" height="398" alt="52ª Campanha de Popularização Teatro & Dança">
+  <div class="pend"><img class="logo" src="assets/logo-campanha.webp" width="900" height="398" alt="52ª Campanha de Popularização Teatro & Dança"></div>
   <img class="frase" src="assets/frase.webp" width="991" height="182" alt="Venha viver esse encontro!">
   <p class="datas">06 a 31 de <b>janeiro</b> de 2027</p>
   <p class="sub">Belo Horizonte · Teatro adulto · Infantil · Dança · Stand-up</p>
